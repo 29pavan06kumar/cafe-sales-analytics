@@ -1,264 +1,133 @@
-☕ Automated Cafe Sales Analytics (End-to-End)
-📌 Project Overview
-This project is a production-style end-to-end data analytics system that simulates how Data Analysts work with real-world, messy business data.
-The goal is to transform raw cafe sales data into reliable, insight-driven dashboards while maintaining data quality, transparency, and scalability.
-The project covers the complete analytics lifecycle: Raw Data → Automated Processing → SQL Analytics → Business Dashboards
-🎯 Business Problem
-A café business wants to understand:
-Which weekdays generate the most revenue
-How revenue is distributed across locations
-Which menu items perform best
-Customer payment preferences
-Overall data quality and reliability
-However, the raw dataset contains:
-Missing values
-Invalid numeric entries
-Incorrect data types
-Inconsistent categorical labels (UNKNOWN, ERROR)
-Data quality issues that must be handled transparently
-🧱 Dataset Information
-Dataset Name: Dirty Cafe Sales
-Total Rows: ~10,000
-Key Columns:
-Transaction ID
-Transaction Date
-Item Name
-Quantity
-Price per Unit
-Total Amount
-Payment Method
-Location
-🏗️ Project Architecture
-Copy code
+# ☕ Automated Cafe Sales Analytics (End-to-End)
 
-Raw CSV
-   ↓
-Python Automated Pipeline
-   ↓
-Cleaned CSV
-   ↓
-MySQL Database
-   ↓
-SQL Analytical Views
-   ↓
-Power BI Dashboard
-This layered architecture ensures:
-Automation
-Scalability
-Clear separation of responsibilities
-Easy debugging and maintenance
-⚙️ Automated Python Pipeline
+## 📌 Project Overview
+This project is a **production-style end-to-end data analytics system** that simulates how Data Analysts work with real-world, messy business data.
+
+The objective is to transform raw cafe sales data into **reliable, insight-driven dashboards** while maintaining **data quality, transparency, and scalability**.
+
+---
+
+## 🎯 Business Problem
+A café business wants to understand:
+- Which **weekdays generate the most revenue**
+- How revenue is distributed across **locations**
+- Which **menu items perform best**
+- **Customer payment preferences**
+- Overall **data quality and reliability**
+
+However, the raw dataset contains:
+- Missing values
+- Invalid numeric entries
+- Incorrect data types
+- Inconsistent categorical labels (`UNKNOWN`, `ERROR`)
+
+---
+
+## 🧱 Dataset Information
+- **Dataset Name:** Dirty Cafe Sales  
+- **Total Rows:** ~10,000  
+- **Key Columns:**
+  - Transaction ID  
+  - Transaction Date  
+  - Item Name  
+  - Quantity  
+  - Price per Unit  
+  - Total Amount  
+  - Payment Method  
+  - Location  
+
+---
+
+## 🏗️ Project Architecture
+This layered design ensures automation, scalability, and easy maintenance.
+
+---
+
+## ⚙️ Automated Python Pipeline
 The pipeline is modular and production-inspired.
-Key Components:
-Data Loader
-Loads raw CSV
-Standardizes column names
-Data Validator
-Missing value checks
-Invalid quantity (≤ 0) detection
-Invalid price and total checks
-Date parsing validation
-Reports issues instead of silently fixing them
-Data Cleaner
-Numeric type conversions
-Removal of invalid core records
-Standardization of categorical values
-Controlled handling of UNKNOWN / ERROR labels
-Metric Generator
-Centralized business logic
-Reusable KPI computations
-Pipeline Orchestration
-Single command execution
-End-to-end automation
-🧮 SQL Analytics (MySQL)
+
+### Key Components
+- **Data Loader**
+  - Loads raw CSV
+  - Standardizes column names
+
+- **Data Validator**
+  - Missing value checks
+  - Invalid quantity (≤ 0) detection
+  - Invalid price and total checks
+  - Date parsing validation
+  - Transparent validation reporting
+
+- **Data Cleaner**
+  - Numeric type conversions
+  - Removal of invalid records
+  - Standardization of categorical values
+  - Controlled handling of `UNKNOWN` / `ERROR`
+
+- **Metric Generator**
+  - Centralized KPI computation
+  - Reusable business logic
+
+- **Pipeline Orchestration**
+  - Single-command execution
+  - End-to-end automation
+
+---
+
+## 🧮 SQL Analytics (MySQL)
 Cleaned data is loaded into MySQL for structured analysis.
-SQL Views Created:
-Revenue by weekday
-Revenue by location
-Revenue by item
-Revenue by payment method
-Using SQL views ensures:
-Reusability
-Clean analytics logic
-Industry-standard reporting practices
-📊 Power BI Dashboard
-The Power BI dashboard provides a business-ready view of cafe performance.
-Key KPIs & Visuals:
-Total Revenue
-Total Transactions
-Number of Locations
-Number of Items
-Revenue by Weekday (ordered Monday–Sunday)
-Revenue by Location
-Top Revenue-Generating Items
-Payment Method Distribution
-Data Quality Indicators
+
+### SQL Views Created
+- Revenue by weekday  
+- Revenue by location  
+- Revenue by item  
+- Revenue by payment method  
+
+SQL views ensure reusability and industry-standard analytics practices.
+
+---
+
+## 📊 Power BI Dashboard
+The Power BI dashboard provides a **business-ready view** of cafe performance.
+
+### Key KPIs & Visuals
+- Total Revenue  
+- Total Transactions  
+- Number of Locations  
+- Number of Items  
+- Revenue by Weekday (Monday–Sunday)  
+- Revenue by Location  
+- Top Revenue-Generating Items  
+- Payment Method Distribution  
+- Data Quality Indicators  
+
 The dashboard is interactive with slicers for deeper analysis.
-🧠 Key Learnings
-Handling real-world dirty data
-Designing modular analytics pipelines
-Writing reusable SQL analytics
-Building executive-ready dashboards
-Maintaining data quality transparency
-Aligning technical analysis with business questions
-🛠️ Tools & Technologies
-Python (Pandas, NumPy)
-MySQL
-SQL Views
-Power BI
-Git & GitHub
-Microsoft Excel
-🚀 Why This Project Matters
-This project mirrors how analytics teams operate in real production environments:
-Automated workflows
-Data validation before analysis
-Clear separation between cleaning, analytics, and visualization
-Business-focused insights instead of just charts☕ Cafe Sales Analytics
-End-to-End Automated Data Pipeline, SQL Analytics & Power BI Dashboard
-Project Overview
-This project demonstrates a complete real-world data analytics workflow, starting from a dirty raw dataset and ending with an interactive business dashboard.
-The objective was not just to analyze data, but to build an automated, scalable, and interview-ready analytics system that mirrors how data analysts work in production environments.
-The project covers:
-Automated data loading, validation, cleaning, and metrics generation using Python
-SQL-based analytics using MySQL views
-Business-focused Power BI dashboard with slicers and data quality indicators
-Business Problem
-A café business wants to understand its sales performance and customer behavior, specifically:
-Which weekdays generate the most revenue
-How revenue is distributed across locations
-Which menu items are top performers
-Customer payment preferences
-Overall data quality and reliability
-The challenge is that the raw dataset is messy and contains:
-Missing values
-Invalid numeric values
-Inconsistent categorical labels (UNKNOWN, ERROR, blanks)
-Incorrect data types
-The goal is to transform this raw data into reliable insights while maintaining transparency about data quality.
-Dataset Information
-Dataset Name: Dirty Cafe Sales
-Total Rows: ~10,000
-Total Columns: 8
-Columns included:
-Transaction ID
-Item
-Quantity
-Price Per Unit
-Total Spent
-Payment Method
-Location
-Transaction Date
-Project Architecture
-Raw CSV → Python Automated Pipeline → Cleaned CSV → MySQL Database → SQL Views → Power BI Dashboard
-This layered architecture ensures:
-Automation
-Scalability
-Clear separation of responsibilities
-Easy debugging and maintenance
-Python Automated Pipeline
-The Python pipeline is modular, with each file handling a specific responsibility.
-Data Loader
-Loads the raw CSV file and standardizes column names to ensure consistent processing.
-Data Validator
-Performs data quality checks including:
-Missing values per column
-Invalid quantities (≤ 0)
-Invalid prices and totals
-Date parsing issues
-Validation results are reported instead of silently corrected to maintain transparency.
-Data Cleaner
-Handles:
-Numeric type conversion
-Removal of invalid core records
-Standardization of categorical values
-Date parsing
-Controlled handling of UNKNOWN and ERROR values
-The cleaning logic ensures analytics-ready data without hiding data quality issues.
-Metrics Generator
-Computes reusable business metrics such as:
-Total revenue
-Revenue by weekday
-Revenue by location
-Revenue by item
-Revenue by payment method
-All business logic is centralized for reuse and consistency.
-Visual Generator
-Automatically generates charts from metrics and saves them as image files using system-safe directories.
-Pipeline Orchestration
-A single main script runs the entire workflow end-to-end, enabling one-command execution of the full pipeline.
-SQL Analytics (MySQL)
-Cleaned data is loaded into a MySQL database for structured analysis.
-Table Used:
-cafe_sales_cleaned
-SQL Views are created instead of one-time queries to ensure:
-Reusability
-Clean logic
-Easy integration with Power BI
-Industry-standard analytics practices
-Views include:
-Revenue by weekday
-Revenue by location
-Revenue by item
-Revenue by payment method
-Power BI Dashboard
-The Power BI dashboard provides a business-ready view of café performance.
-Key KPIs
-Total Revenue
-Total Transactions
-Number of Locations
-Number of Items
-Visual Analysis
-Revenue by weekday (ordered Monday to Sunday)
-Revenue contribution by location
-Top revenue-generating items
-Revenue distribution by payment method
-Slicers
-Weekday
-Location
-Item
-Payment Method
-These slicers allow dynamic and interactive analysis.
-Data Quality Indicators
-Percentage of unknown payment methods
-Percentage of unknown locations
-Data quality issues are clearly highlighted instead of being hidden.
-Key Business Insights
-Revenue remains consistent across weekdays with a slight increase on weekends
-In-store sales generate higher revenue compared to takeaway
-Salad and Sandwich are the top revenue-generating items
-Digital payments dominate over cash
-Approximately 20% of records contain unknown categorical values, clearly flagged for transparency
-Tools and Technologies Used
-Python (Pandas, Matplotlib)
-MySQL
-Power BI
-Visual Studio Code
-Git & GitHub
-Why This Project Is Strong
-Fully automated data pipeline
-Explicit data validation and cleaning logic
-SQL views instead of ad-hoc queries
-Business-oriented dashboard design
-Clear handling of data quality issues
-Interview-ready explanations and structure
-Business Value
-This project demonstrates the ability to:
-Handle dirty real-world datasets
-Build scalable and automated data pipelines
-Perform SQL-based analytics
-Design executive-ready dashboards
-Communicate insights clearly and confidently
-Future Enhancements
-Scheduled pipeline execution
-Automated data quality alerts
-Incremental data loading
-Cloud database integration
-Use Cases
-Data Analyst Internships
-Freelance Data Analytics Projects
-Business Reporting Automation
-Portfolio Demonstration
-Contact
-Open to internships, freelance opportunities, and data analytics roles.#   c a f e - s a l e s - a n a l y t i c s 
- 
- 
+
+---
+
+## 🧠 Key Learnings
+- Handling **real-world dirty data**
+- Designing **modular analytics pipelines**
+- Writing **reusable SQL analytics**
+- Building **executive-ready dashboards**
+- Maintaining **data quality transparency**
+- Translating business questions into analysis
+
+---
+
+## 🛠️ Tools & Technologies
+- Python (Pandas, NumPy)
+- MySQL
+- SQL Views
+- Power BI
+- Git & GitHub
+- Microsoft Excel
+
+---
+
+## 🚀 Why This Project Matters
+This project mirrors how analytics teams work in real production environments:
+- Automated workflows
+- Data validation before analysis
+- Clean separation between processing and visualization
+- Business-focused insights, not just charts
